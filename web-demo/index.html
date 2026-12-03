@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>营造云枢 · 古器今居 · 咫尺东方 — 3D 节气书斋样板岛原型</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <div id="label-layer"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="seal-badge">营造</div>
+    <div class="loading-title">古器今居 · 咫尺东方</div>
+    <div class="loading-sub" id="loading-text">正在载入 Blender 5.3 榫卯与节气书斋微缩岛模型…</div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <span class="cinnabar-seal">营造云枢</span>
+      <div class="brand-titles">
+        <h1>古器今居 · 咫尺东方</h1>
+        <p>二十四节气罗盘底座 × 苏式花窗真日照 × 宋明榫卯爆炸解构</p>
+      </div>
+    </div>
+
+    <!-- Primary Mode Tabs -->
+    <nav class="mode-tabs" role="tablist">
+      <button class="mode-btn active" data-mode="overview">
+        <span class="dot"></span>咫尺栖居 · 混搭全景
+      </button>
+      <button class="mode-btn" data-mode="song_table">
+        <span class="dot"></span>格物拆解 · 宋式夹头榫画案
+      </button>
+      <button class="mode-btn" data-mode="ming_chair">
+        <span class="dot"></span>格物拆解 · 明式黄花梨圈椅
+      </button>
+    </nav>
+
+    <div class="top-actions">
+      <button id="btn-mentor" class="mentor-trigger-btn">
+        📜 请营造先生品鉴此室
+      </button>
+    </div>
+  </header>
+
+  <!-- Left Panel: Architecture, Lattice Windows & Traditional Colors -->
+  <aside class="side-panel left-panel">
+    <section class="panel-card">
+      <div class="card-head">
+        <span class="card-kicker">01 · 轩窗借景</span>
+        <h2>传统漏窗形制切换</h2>
+      </div>
+      <p class="card-desc">实时替换西墙窗芯，观察阳光穿过窗棂与窗外翠竹投射在楠木地板上的几何光斑：</p>
+      <div class="btn-stack" id="window-selector">
+        <button class="choice-btn active" data-win="YZ_Win_IceCrack">
+          <strong>苏式冰裂纹漏窗</strong>
+          <small>Voronoi 裂冰木棂 · 拙政园听雨轩制</small>
+        </button>
+        <button class="choice-btn" data-win="YZ_Win_Begonia">
+          <strong>江南海棠步步锦窗</strong>
+          <small>四瓣海棠花心 · 直横步步锦交织</small>
+        </button>
+        <button class="choice-btn" data-win="YZ_Win_SongLattice">
+          <strong>宋式直棂支摘窗</strong>
+          <small>《营造法式》密直棂 · 上扇支竿外挑</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="card-head">
+        <span class="card-kicker">02 · 诗词染境</span>
+        <h2>《中国传统色》空间换肤</h2>
+      </div>
+      <div class="palette-grid" id="palette-selector">
+        <button class="palette-chip active" data-palette="tianqing">
+          <span class="swatch-pair">
+            <i style="background:#8FAEA8"></i>
+            <i style="background:#EAE5DB"></i>
+          </span>
+          <div class="palette-meta">
+            <strong>雨过天青</strong>
+            <small>“雨过天青云破处”</small>
+          </div>
+        </button>
+        <button class="palette-chip" data-palette="qiuxiang">
+          <span class="swatch-pair">
+            <i style="background:#ACB07A"></i>
+            <i style="background:#EFECE1"></i>
+          </span>
+          <div class="palette-meta">
+            <strong>秋香竹月</strong>
+            <small>“金风玉露一相逢”</small>
+          </div>
+        </button>
+        <button class="palette-chip" data-palette="mushan">
+          <span class="swatch-pair">
+            <i style="background:#948FA3"></i>
+            <i style="background:#ECE8E5"></i>
+          </span>
+          <div class="palette-meta">
+            <strong>暮山凝紫</strong>
+            <small>“烟光凝而暮山紫”</small>
+          </div>
+        </button>
+        <button class="palette-chip" data-palette="songyan">
+          <span class="swatch-pair">
+            <i style="background:#4B5963"></i>
+            <i style="background:#EFE9DC"></i>
+          </span>
+          <div class="palette-meta">
+            <strong>松烟丹砂</strong>
+            <small>“松烟入墨，丹砂点印”</small>
+          </div>
+        </button>
+      </div>
+      <div class="poetry-quote" id="poetry-quote">
+        「雨过天青云破处，这般颜色做将来。」—— 汝窑天青配宣纸素白，清雅不腻。
+      </div>
+    </section>
+  </aside>
+
+  <!-- Right Panel: 24 Solar Terms Sundial & Mortise-and-Tenon Inspector -->
+  <aside class="side-panel right-panel">
+    <!-- Solar Sundial Card -->
+    <section class="panel-card">
+      <div class="card-head">
+        <span class="card-kicker">03 · 节气罗盘</span>
+        <h2>二十四节气 × 十二时辰日影</h2>
+      </div>
+      <div class="solar-term-pills" id="term-selector">
+        <button class="term-pill active" data-term="spring" data-decl="0">春分 · 昼夜均</button>
+        <button class="term-pill" data-term="summer" data-decl="23.4">夏至 · 日影短</button>
+        <button class="term-pill" data-term="autumn" data-decl="0">秋分 · 霁月明</button>
+        <button class="term-pill" data-term="winter" data-decl="-23.4">冬至 · 暖阳深</button>
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-header">
+          <span id="shichen-label">申时 · 15:30（斜阳穿窗）</span>
+          <button id="btn-autoplay-sun" class="mini-btn">▶ 昼夜流转</button>
+        </div>
+        <input type="range" id="hour-slider" min="5.5" max="22.0" step="0.05" value="15.5" />
+        <div class="slider-ticks">
+          <span>卯时 06:00</span>
+          <span>午时 12:00</span>
+          <span>酉时 18:00</span>
+          <span>亥时 22:00</span>
+        </div>
+      </div>
+      <p class="sun-telemetry" id="sun-telemetry">
+        太阳高度角 36.4° · 底座黄铜日晷同步指向申位 · 室内宫灯待机
+      </p>
+    </section>
+
+    <!-- Mortise & Tenon Exploded View Card -->
+    <section class="panel-card mortise-card" id="mortise-panel">
+      <div class="card-head">
+        <span class="card-kicker">04 · 格物解构</span>
+        <h2 id="mortise-title">榫卯爆炸拆解与构件点选</h2>
+      </div>
+
+      <div class="explode-controls">
+        <div class="slider-header">
+          <span>榫卯拆解度：<strong id="explode-val">0%</strong></span>
+          <button id="btn-toggle-explode" class="accent-mini-btn">⚡ 一键爆炸拆解</button>
+        </div>
+        <input type="range" id="explode-slider" min="0" max="100" step="1" value="0" />
+      </div>
+
+      <div class="part-detail-box" id="part-detail-box">
+        <div class="part-badge" id="part-badge">提示 · 可直接点击 3D 器物构件</div>
+        <h3 id="part-name">宋式夹头榫画案 & 明式黄花梨圈椅</h3>
+        <p id="part-desc">
+          拖动上方「榫卯拆解度」滑块或切换顶部【格物拆解】视角，即可观察不用一颗铁钉的开口夹头榫、鸠尾穿带、五接楔钉榫椅圈与步步高赶枨结构。
+        </p>
+        <div class="part-actions">
+          <button id="btn-tts" class="mini-btn">🔊 听器物第一人称自述</button>
+          <button id="btn-reset-cam" class="mini-btn">↺ 复位全景视角</button>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Scene-Aware Ancient Classics RAG Mentor Modal / Drawer -->
+  <div class="mentor-drawer hidden" id="mentor-drawer">
+    <div class="mentor-header">
+      <div>
+        <span class="cinnabar-tag">营造司南 · 场景感知古籍 Agent</span>
+        <h3>《长物志》《园冶》空间审美与动线品鉴</h3>
+      </div>
+      <button id="btn-close-mentor" class="icon-close">✕</button>
+    </div>
+    <div class="mentor-body">
+      <div class="scene-json-pill" id="mentor-scene-summary">
+        已读取实时 3D 场景快照：西向苏式冰裂纹漏窗 · 申时斜阳 · 传世古器 5 件 + 现代棉麻单椅混搭
+      </div>
+      <div class="citation-card">
+        <div class="cite-source">📖 古籍溯源 · 明·文震亨《长物志·卷十·位置》& 计成《园冶·借景》</div>
+        <p id="mentor-critique-1">
+          「几榻有度，器具有式，位置有定。」今观此斋，西辟冰裂漏窗以纳翠竹奇石之影，深得《园冶》“俗则屏之，嘉则收之”巧借天光之妙；平头画案置汝窑胆瓶与手卷，清雅合制。
+        </p>
+      </div>
+      <div class="citation-card warning-card">
+        <div class="cite-source">📐 空间勘误与工效诊断（待审批微调）</div>
+        <p id="mentor-critique-2">
+          然右后方素绢折屏偏隅太退，入户视线直冲画案后背，略失“欲扬先抑、障景藏幽”之韵；且明式圈椅偏斜角度稍大，久坐临池受光未臻正中。
+        </p>
+      </div>
+      <div class="approval-box">
+        <div class="approval-title">✨ 交互式场景调改审批卡（Human-in-the-Loop）</div>
+        <ul class="patch-list">
+          <li>动作 ①：将【三扇素绢山水折屏】前移内收 18°，成入户第一道障景</li>
+          <li>动作 ②：将【明式黄花梨圈椅】回正至 -8° 黄金阅读夹角，与画案严整呼应</li>
+        </ul>
+        <div class="approval-btns">
+          <button id="btn-apply-mentor" class="primary-cinnabar-btn">✓ 采纳先生建议（实时驱动 3D 移位）</button>
+          <button id="btn-revert-mentor" class="mini-btn hidden">↺ 撤回调改对比原貌</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Hint Bar -->
+  <footer class="bottom-bar">
+    <span>🖱️ 左键旋转 · 右键平移 · 滚轮缩放 · 点击画案/圈椅任意子构件高亮查看榫卯详解</span>
+    <span class="divider">|</span>
+    <span>模型管线：Blender 5.3 参数化榫卯建模 → GLB 实时光影引擎</span>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+server:
+  port: 8380
+
+spring:
+  application:
+    name: qiju-huazhang-backend
+  datasource:
+    url: jdbc:postgresql://${QIJU_DB_HOST:127.0.0.1}:${QIJU_DB_PORT:15432}/${QIJU_DB_NAME:qiju_huazhang}
+    username: ${QIJU_DB_USER:qiju}
+    password: ${QIJU_DB_PASS:qiju_dev_2026}
+    driver-class-name: org.postgresql.Driver
+  data:
+    redis:
+      host: ${QIJU_REDIS_HOST:127.0.0.1}
+      port: ${QIJU_REDIS_PORT:16379}
+      timeout: 3000ms
+  jackson:
+    default-property-inclusion: non_null
+
+qiju:
+  ai:
+    llm-base-url: ${QIJU_LLM_BASE_URL:https://api.deepseek.com/v1}
+    llm-api-key: ${QIJU_LLM_API_KEY:}
+    llm-model: ${QIJU_LLM_MODEL:deepseek-chat}
+    hunyuan3d-key: ${QIJU_HUNYUAN3D_KEY:}

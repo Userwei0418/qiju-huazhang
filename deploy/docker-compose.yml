@@ -1,0 +1,39 @@
+services:
+  qiju-postgres:
+    image: postgres:16-bookworm
+    container_name: qiju-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: qiju
+      POSTGRES_PASSWORD: qiju_dev_2026
+      POSTGRES_DB: qiju_huazhang
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - qiju_pg_data:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qiju -d qiju_huazhang"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  qiju-redis:
+    image: redis:7.4
+    container_name: qiju-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:16379:6379"
+    volumes:
+      - qiju_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  qiju_pg_data:
+  qiju_redis_data:

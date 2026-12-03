@@ -1,0 +1,556 @@
+/* ==========================================================================
+   栖居华章 · 故宫营造刻本与宋锦函套矿物重彩设计系统 (Historical Mineral-Pigment System)
+   汲取《霓裳云枢》历史厚重色调：宫墙深绛 · 藏书阁黛蓝 · 熟宣古笺 · 沉檀乌漆 · 泥金铜印
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  /* ── 底色体系：沉檀乌漆 × 宫墙暗绛 × 藏书阁深黛（拒绝现代扁平灰黑，赋予博物馆矿物厚重底蕴） ── */
+  --bg-obsidian: #191411;
+  --bg-obsidian-deep: #120e0c;
+  --bg-lacquer: rgba(31, 24, 20, 0.9);
+  --bg-lacquer-solid: #221a16;
+  --bg-lacquer-elevated: rgba(39, 30, 25, 0.96);
+
+  /* ── 四大传统矿物重彩：泥金铜印 · 宫墙深绛 · 藏书黛蓝 · 秘色青瓷 ── */
+  --brass: #c59b4d;
+  --brass-bright: #e6cb8e;
+  --brass-dark: #8f6824;
+  --brass-soft: rgba(197, 155, 77, 0.16);
+  --brass-border: rgba(197, 155, 77, 0.3);
+  --brass-border-strong: rgba(197, 155, 77, 0.58);
+
+  --palace-crimson: #5c1919;
+  --palace-crimson-deep: #421111;
+  --cinnabar: #8f241f;
+  --cinnabar-bright: #b83730;
+  --cinnabar-soft: rgba(143, 36, 31, 0.26);
+
+  --siku-indigo: #1c2c42;
+  --siku-indigo-deep: #142030;
+  --siku-indigo-soft: rgba(28, 44, 66, 0.52);
+
+  --aged-parchment: #eae0cc;
+  --aged-parchment-soft: #f2eadb;
+  --aged-ink: #241b15;
+
+  --xuan: #eee5d4;
+  --xuan-soft: #cfc2ab;
+  --ink-muted: #a1927d;
+
+  --celadon: #76a196;
+  --celadon-soft: rgba(118, 161, 150, 0.17);
+
+  /* ── 界面表面与宋锦装裱双线语义令牌 ── */
+  --surface-subtle: rgba(238, 229, 212, 0.042);
+  --surface-hover: rgba(238, 229, 212, 0.08);
+  --surface-input: rgba(18, 14, 12, 0.78);
+  --border-subtle: rgba(197, 155, 77, 0.14);
+  --border-hairline: #342820;
+  --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(230, 203, 142, 0.06);
+  --shadow-hover: 0 22px 48px rgba(0, 0, 0, 0.6);
+  --page-radial-bg:
+    radial-gradient(ellipse at 18% 10%, rgba(92, 25, 25, 0.22) 0%, transparent 50%),
+    radial-gradient(ellipse at 84% 38%, rgba(28, 44, 66, 0.26) 0%, transparent 54%),
+    radial-gradient(ellipse at 50% 92%, rgba(197, 155, 77, 0.08) 0%, transparent 50%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(230, 203, 142, 0.012) 0px,
+      rgba(230, 203, 142, 0.012) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    #191411;
+
+  /* ── 字体与尺度（端庄正体华文中宋/思源宋体，摒弃西式斜体） ── */
+  --font-serif: 'STZhongsong', '华文中宋', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-poetic: 'STKaiti', 'KaiTi', 'LXGW WenKai', 'Songti SC', serif;
+  --header-height: 64px;
+
+  /* ── 气韵缓动 ── */
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================================================
+   熟宣古笺主题 ([data-theme='light'])
+   藏经阁陈年熟宣底 · 浓墨重彩朱墨套印 · 宫墙深绛与黛蓝镶边
+   ========================================================================== */
+[data-theme='light'] {
+  --bg-obsidian: #ebe1cd;
+  --bg-obsidian-deep: #dfd2b9;
+  --bg-lacquer: rgba(246, 240, 228, 0.93);
+  --bg-lacquer-solid: #f4ecdc;
+  --bg-lacquer-elevated: rgba(250, 246, 237, 0.97);
+
+  --brass: #8a611e;
+  --brass-bright: #6e4a10;
+  --brass-dark: #5e3f0d;
+  --brass-soft: rgba(138, 97, 30, 0.12);
+  --brass-border: rgba(138, 97, 30, 0.3);
+  --brass-border-strong: rgba(138, 97, 30, 0.56);
+
+  --palace-crimson: #681c1c;
+  --palace-crimson-deep: #4c1313;
+  --cinnabar: #8b221d;
+  --cinnabar-bright: #9e2924;
+  --cinnabar-soft: rgba(139, 34, 29, 0.12);
+
+  --siku-indigo: #1c2c42;
+  --siku-indigo-deep: #142030;
+  --siku-indigo-soft: rgba(28, 44, 66, 0.1);
+
+  --aged-parchment: #ebe1cd;
+  --aged-parchment-soft: #f5efe2;
+  --aged-ink: #231a14;
+
+  --xuan: #231a14;
+  --xuan-soft: #46392f;
+  --ink-muted: #6e5f50;
+
+  --celadon: #3c6b61;
+  --celadon-soft: rgba(60, 107, 97, 0.13);
+
+  --surface-subtle: rgba(56, 38, 22, 0.045);
+  --surface-hover: rgba(56, 38, 22, 0.085);
+  --surface-input: rgba(237, 228, 210, 0.92);
+  --border-subtle: rgba(138, 97, 30, 0.18);
+  --border-hairline: #cfc0a3;
+  --shadow-card: 0 10px 28px rgba(52, 34, 16, 0.1), inset 0 0 0 1px rgba(255, 250, 240, 0.65);
+  --shadow-hover: 0 18px 40px rgba(52, 34, 16, 0.17);
+  --page-radial-bg:
+    radial-gradient(ellipse at 20% 10%, rgba(143, 36, 31, 0.07) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 45%, rgba(28, 44, 66, 0.07) 0%, transparent 52%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(92, 64, 28, 0.018) 0px,
+      rgba(92, 64, 28, 0.018) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    #ebe1cd;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-obsidian);
+  background-image: var(--page-radial-bg);
+  color: var(--xuan);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.25s ease;
+}
+
+::selection {
+  background: rgba(143, 36, 31, 0.32);
+  color: var(--xuan);
+}
+
+/* ── 古籍细滚动条 ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brass-border-strong);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cinnabar-bright);
+}
+
+h1,
+h2,
+h3,
+.serif-title {
+  font-family: var(--font-serif);
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ── 宋式双线装裱与乌木大漆容器（外泥金框 + 内暗衬格线） ── */
+.lacquer-card {
+  background: var(--bg-lacquer);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--brass-border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  transition: border-color 0.28s var(--ease-ink), box-shadow 0.28s var(--ease-ink), background-color 0.28s ease;
+}
+
+/* ── 雕版拐子回纹双折角花 ── */
+.corner-ornament {
+  position: relative;
+}
+.corner-ornament::before,
+.corner-ornament::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: var(--brass);
+  border-style: double;
+  opacity: 0.58;
+  transition: opacity 0.28s ease;
+}
+.corner-ornament::before {
+  top: 5px;
+  left: 5px;
+  border-width: 3px 0 0 3px;
+}
+.corner-ornament::after {
+  bottom: 5px;
+  right: 5px;
+  border-width: 0 3px 3px 0;
+}
+.corner-ornament:hover::before,
+.corner-ornament:hover::after {
+  opacity: 0.95;
+  border-color: var(--cinnabar-bright);
+}
+
+/* ── 书眉引线（朱砂菱印 + 泥金界线） ── */
+.eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow-line {
+  width: 34px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--cinnabar-bright), var(--brass));
+  display: inline-block;
+}
+.eyebrow-tag {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--brass);
+  letter-spacing: 0.22em;
+}
+
+/* ── 中式装饰分割线与回纹锦带 ── */
+.decorative-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-family: var(--font-serif);
+  color: var(--brass);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+.decorative-divider::before,
+.decorative-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 96px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass-border-strong), transparent);
+}
+
+.key-fret-divider {
+  height: 8px;
+  opacity: 0.62;
+  border-top: 1px solid var(--brass-border);
+  border-bottom: 1px solid var(--brass-border);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--brass-border-strong) 0px,
+    var(--brass-border-strong) 4px,
+    transparent 4px,
+    transparent 7px,
+    var(--cinnabar-soft) 7px,
+    var(--cinnabar-soft) 11px,
+    transparent 11px,
+    transparent 16px
+  );
+}
+
+/* ── 朱文篆刻方印（厚重熟朱印泥质感） ── */
+.cinnabar-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #982520 0%, #6e1815 100%);
+  color: #f8efe0;
+  border: 1px solid rgba(245, 218, 180, 0.45);
+  outline: 1px solid rgba(110, 24, 21, 0.65);
+  border-radius: 2px;
+  padding: 2px 9px;
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  box-shadow: 0 3px 10px rgba(92, 25, 25, 0.36);
+}
+
+.brass-kicker {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--brass);
+  font-weight: 600;
+}
+
+.celadon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 3px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--celadon);
+  background: var(--celadon-soft);
+  border: 1px solid rgba(118, 161, 150, 0.34);
+}
+
+/* ── 按钮体系：宫廷大漆朱砂钮 & 泥金古铜钮（方中带微圆 4px，沉稳厚重） ── */
+.btn-brass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(242, 222, 178, 0.5);
+  background: linear-gradient(180deg, #cfa65b 0%, #9e742b 100%);
+  color: #1c1309;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 245, 220, 0.45);
+  transition: transform 0.22s var(--ease-ink), box-shadow 0.22s var(--ease-ink), filter 0.22s ease;
+}
+.btn-brass:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(158, 116, 43, 0.4);
+  filter: brightness(1.06);
+}
+.btn-brass:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-cinnabar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(238, 198, 162, 0.38);
+  background: linear-gradient(180deg, #982621 0%, #681714 100%);
+  color: #f7eee0;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(92, 25, 25, 0.42), inset 0 1px 0 rgba(255, 220, 200, 0.22);
+  transition: transform 0.22s var(--ease-ink), box-shadow 0.22s var(--ease-ink), filter 0.22s ease;
+}
+.btn-cinnabar:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(143, 36, 31, 0.52);
+  filter: brightness(1.07);
+}
+.btn-cinnabar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--brass-border);
+  background: var(--surface-subtle);
+  color: var(--xuan);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-ink);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--brass-soft);
+  border-color: var(--brass);
+  color: var(--brass-bright);
+}
+.btn-ghost.active {
+  background: var(--cinnabar-soft);
+  border-color: var(--cinnabar-bright);
+  color: var(--xuan);
+  font-weight: 700;
+}
+.btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── 宫廷朱漆泥金双阑主行动牌 (Imperial Crimson & Gilt Plaque CTA) ── */
+.cta-imperial-plaque {
+  display: inline-block;
+  padding: 2px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #d7b26a 0%, #982621 50%, #d7b26a 100%);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 8px 26px rgba(92, 25, 25, 0.42);
+  transition: transform 0.28s var(--ease-ink), box-shadow 0.28s ease;
+}
+.cta-imperial-plaque:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(143, 36, 31, 0.56);
+}
+.cta-imperial-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 26px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #7c1f1c 0%, #561412 100%);
+  color: #f7efe0;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* ── 滑轨控件 ── */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-subtle);
+  outline: none;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  background: var(--brass);
+  border: 2px solid var(--bg-obsidian);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: rotate(45deg) scale(1.15);
+}
+
+/* ── 3D 榫卯构件悬浮竹签 ── */
+.mortise-pin {
+  pointer-events: auto;
+  background: rgba(28, 21, 17, 0.92);
+  border: 1px solid rgba(197, 155, 77, 0.72);
+  color: #eee5d4;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+.mortise-pin::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--cinnabar-bright);
+}
+.mortise-pin:hover,
+.mortise-pin.selected {
+  background: linear-gradient(180deg, #982621 0%, #681714 100%);
+  border-color: #ebd29d;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.mortise-pin.assembled::before {
+  background: #76a196;
+}
+
+/* ── 朱砂落印动画 ── */
+@keyframes sealStampIn {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-12deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+.seal-stamp-anim {
+  animation: sealStampIn 0.48s var(--ease-ink) forwards;
+}
+
+/* ── 卷轴渐显通用过渡类 ── */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.85s var(--ease-ink), transform 0.85s var(--ease-ink);
+}
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── 子页面视口留白 ── */
+.page-viewport {
+  padding-top: calc(var(--header-height) + 18px);
+  min-height: 100vh;
+}

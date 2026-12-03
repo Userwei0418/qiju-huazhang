@@ -1,0 +1,32 @@
+# Dependencies & build outputs
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+backend/target/
+*.jar
+*.war
+*.class
+
+# Local environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*.log
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# Internal agent orchestration & scratch state
+.fde/
+.mimocode/
+REVIEW.md
