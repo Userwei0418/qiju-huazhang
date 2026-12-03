@@ -22,9 +22,11 @@ Thumbs.db
 *.swo
 *.log
 
-# Blender backup files
+# Blender & Python cache files
 *.blend1
 *.blend2
+__pycache__/
+*.pyc
 
 # Internal agent orchestration & scratch state
 .fde/
